@@ -1,23 +1,49 @@
 public class GolfScore {
-    static void main() {
-    String[] shotNames = { "Hole in one!", "Eagle", "Birdie", "Par", "Bogey", "Double Bogey", "Quit" };
-    int par = 3;
-    int strokes = 2;
 
-    if(strokes == 1){
-        System.out.println(shotNames[0]); //Hole in One
-    } else if( strokes <= par - 2) {
-        System.out.println(shotNames[1]); //Eagle
-    } else if( strokes == par - 1) {
-        System.out.println(shotNames[2]); //Birdie
-    } else if( strokes == par) {
-        System.out.println(shotNames[3]); //Par
-    } else if(strokes == par + 1) {
-        System.out.println(shotNames[4]); // Bogey
-    }else if (strokes == par + 2){
-        System.out.println(shotNames[5]); // Double Bogey
-    }else if( strokes >= par + 3){
-        System.out.println(shotNames[6]); //Quit
+    public enum ScoreType {
+        HOLE_IN_ONE("Hole in one!"),
+        EAGLE("Eagle"),
+        BIRDIE("Birdie"),
+        PAR("Par"),
+        BOGEY("Bogey"),
+        DOUBLE_BOGEY("Double Bogey"),
+        QUIT("Quit"),
+        INVALID("Invalid strokes");
+
+        public String scoreLabel;
+        ScoreType(String scoreLabel) {
+            this.scoreLabel = scoreLabel;
+        }
+        public String getScoreLabel(){
+            return scoreLabel;
+        }
     }
+
+
+    public static void main(String[] args) {
+        int par = 4;
+        int strokes = 3;
+
+        ScoreType result = getScore(par, strokes);
+        System.out.println(result.getScoreLabel()); // Prints only: Birdie
+    }
+
+    public static ScoreType getScore(int par, int strokes) {
+        if(strokes <= 0 || par <= 0) {
+            return ScoreType.INVALID;
+        }
+        if(strokes == 1) {
+            return ScoreType.HOLE_IN_ONE;
+        }
+
+        int difference = strokes - par;
+        return switch (difference) {
+            case -2 -> ScoreType.EAGLE;
+            case -1 -> ScoreType.BIRDIE;
+            case 0 -> ScoreType.PAR;
+            case 1 -> ScoreType.BOGEY;
+            case 2 -> ScoreType.DOUBLE_BOGEY;
+            default -> ScoreType.QUIT;
+        };
     }
 }
